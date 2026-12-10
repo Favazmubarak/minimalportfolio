@@ -6,7 +6,7 @@ export const profile = {
   role: "Full Stack Developer",
   location: "Dubai, United Arab Emirates",
   coords: "25.2048° N, 55.2708° E",
-  email: "favazkoppath10@gmail.com",
+  email: "ahammedfavazkm@gmail.com",
   phone: "+971 50 329 0580",
   linkedin: "https://www.linkedin.com/in/favazmubarak",
   github: "https://github.com/Favazmubarak",
