@@ -31,9 +31,10 @@ export const experience = [
     place: "Dubai, UAE",
     period: "Jun 2026 — Present",
     points: [
-      "Own features end to end, from requirements to deployment.",
-      "Design APIs, data models, authentication and third-party integrations.",
-      "Work directly with management on product planning.",
+      "Manage end-to-end development from requirement analysis and planning to testing and deployment.",
+      "Develop scalable SaaS applications using React.js, Next.js, Node.js, Express.js, TypeScript, and MongoDB.",
+      "Architect backend systems, RESTful APIs, database structures, authentication, and third-party integrations.",
+      "Collaborate directly with management on technical architecture, feature planning, and product strategy.",
     ],
   },
   {
@@ -42,9 +43,10 @@ export const experience = [
     place: "Kerala, India",
     period: "Apr 2025 — Apr 2026",
     points: [
-      "Built and deployed 3 production apps serving 250+ daily users.",
-      "Cut API response latency by 35% through query and architecture work.",
-      "Introduced TypeScript across frontend and backend.",
+      "Architected and deployed 3 production-grade full stack applications serving 250+ daily users.",
+      "Optimized backend architecture and database queries, reducing API response latency by 35%.",
+      "Built responsive UIs with React.js and Next.js integrated with secure REST APIs and event-driven real-time features.",
+      "Adopted TypeScript across frontend and backend, improving maintainability and reducing runtime errors.",
     ],
   },
   {
@@ -53,8 +55,9 @@ export const experience = [
     place: "Kerala, India",
     period: "Jan 2025 — Mar 2025",
     points: [
-      "Delivered 3 client projects: eCommerce, marketplace and CMS.",
-      "Built 8+ admin modules and REST API workflows.",
+      "Delivered 3 client projects across CMS, eCommerce, and marketplace platforms using React.js and Next.js.",
+      "Developed TypeScript backend services with Node.js and MongoDB aligned with consistent REST API contracts.",
+      "Built and integrated 8+ admin modules and REST API workflows in cross-functional teams of 5–8 members.",
     ],
   },
 ];

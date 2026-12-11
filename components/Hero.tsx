@@ -4,7 +4,6 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { profile } from "@/data/content";
 import { MaskLines } from "./Reveal";
 import Skyline from "./Skyline";
-import DubaiClock from "./DubaiClock";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -31,28 +30,11 @@ function Circled({ children, ready }: { children: React.ReactNode; ready: boolea
 
 export default function Hero({ ready }: { ready: boolean }) {
   const { scrollY } = useScroll();
-  const rotate = useTransform(scrollY, [0, 1000], [0, 220]);
-  const titleY = useTransform(scrollY, [0, 600], [0, 80]);
+  const titleY = useTransform(scrollY, [0, 600], [0, 70]);
 
   return (
     <section className="hero" id="top">
       <div className="wrap" style={{ position: "relative", zIndex: 2 }}>
-        <motion.div
-          className="hero-meta mono"
-          initial={{ opacity: 0 }}
-          animate={ready ? { opacity: 1 } : {}}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <span>
-            <b>{profile.name}</b>
-          </span>
-          <span className="hide-sm">{profile.role}</span>
-          <span className="hide-sm">{profile.coords}</span>
-          <span>
-            Dubai · <DubaiClock />
-          </span>
-        </motion.div>
-
         <motion.div className="hero-main" style={{ y: titleY }}>
           <motion.div
             className="hero-hello"
@@ -107,27 +89,6 @@ export default function Hero({ ready }: { ready: boolean }) {
           </motion.div>
         </div>
       </div>
-
-      <motion.div
-        className="sticker"
-        style={{ rotate }}
-        initial={{ scale: 0 }}
-        animate={ready ? { scale: 1 } : {}}
-        transition={{ type: "spring", stiffness: 160, damping: 14, delay: 1.3 }}
-        aria-hidden
-      >
-        <svg viewBox="0 0 120 120">
-          <defs>
-            <path id="ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" />
-          </defs>
-          <text fill="currentColor" fontSize="10.5" letterSpacing="2.6" fontFamily="var(--mono)">
-            <textPath href="#ring">FULL STACK · DUBAI · UAE · OPEN TO WORK ·</textPath>
-          </text>
-        </svg>
-        <span className="sticker-center" lang="ar">
-          دبي
-        </span>
-      </motion.div>
 
       <Skyline ready={ready} />
     </section>

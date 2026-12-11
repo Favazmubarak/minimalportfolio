@@ -175,6 +175,7 @@ export default function Nav({ ready }: { ready: boolean }) {
       <motion.header
         className="nav"
         data-scrolled={scrolled ? "true" : "false"}
+        data-open={open ? "true" : "false"}
         initial={{ y: -90, opacity: 0 }}
         animate={ready ? { y: 0, opacity: 1 } : { y: -90, opacity: 0 }}
         transition={{ duration: 0.75, ease: nikeEase }}
@@ -281,10 +282,19 @@ export default function Nav({ ready }: { ready: boolean }) {
                 </motion.a>
               ))}
             </div>
-            <div className="mono" style={{ opacity: 0.6 }}>
-              {profile.email}
-              <br />
-              Dubai, UAE
+            <div className="mobile-menu-foot">
+              <a
+                href={`mailto:${profile.email}`}
+                className="btn mobile-menu-cta"
+                onClick={() => setOpen(false)}
+              >
+                Let&apos;s talk <span className="arrow">↗</span>
+              </a>
+              <div className="mono" style={{ opacity: 0.6 }}>
+                {profile.email}
+                <br />
+                Dubai, UAE
+              </div>
             </div>
           </motion.div>
         )}

@@ -1,44 +1,213 @@
 "use client";
 
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
+import {
+  MotionConfig,
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { useRef, useState } from "react";
 import { profile } from "@/data/content";
+import DubaiClock from "./DubaiClock";
 import { FadeUp, MaskLines } from "./Reveal";
 
-function Magnet({ children, href }: { children: React.ReactNode; href: string }) {
+const ease = [0.22, 1, 0.36, 1] as const;
+
+/** Tactile magnetic button that subtly pulls toward the pointer and springs back. */
+function MagneticButton({
+  children,
+  className,
+  href,
+  onClick,
+  target,
+  rel,
+  download,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  href?: string;
+  onClick?: () => void;
+  target?: string;
+  rel?: string;
+  download?: boolean;
+}) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 200, damping: 15 });
-  const sy = useSpring(y, { stiffness: 200, damping: 15 });
+  const sx = useSpring(x, { stiffness: 240, damping: 18, mass: 0.6 });
+  const sy = useSpring(y, { stiffness: 240, damping: 18, mass: 0.6 });
+
+  const handleMove = (e: React.PointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    x.set((e.clientX - r.left - r.width / 2) * 0.22);
+    y.set((e.clientY - r.top - r.height / 2) * 0.22);
+  };
+
+  const handleLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  if (href) {
+    return (
+      <motion.a
+        href={href}
+        target={target}
+        rel={rel}
+        download={download}
+        className={className}
+        style={{ x: sx, y: sy }}
+        onPointerMove={handleMove}
+        onPointerLeave={handleLeave}
+        whileTap={{ scale: 0.96 }}
+      >
+        {children}
+      </motion.a>
+    );
+  }
+
   return (
-    <motion.a
-      href={href}
-      className="magnet"
+    <motion.button
+      type="button"
+      onClick={onClick}
+      className={className}
       style={{ x: sx, y: sy }}
-      onMouseMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        x.set((e.clientX - r.left - r.width / 2) * 0.35);
-        y.set((e.clientY - r.top - r.height / 2) * 0.35);
-      }}
-      onMouseLeave={() => {
-        x.set(0);
-        y.set(0);
-      }}
-      whileTap={{ scale: 0.94 }}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+      whileTap={{ scale: 0.96 }}
     >
       {children}
-    </motion.a>
+    </motion.button>
+  );
+}
+
+/** Realistic 3D-tilting tactile paper card with cursor-following light sheen. */
+function StudioCard({
+  waNumber,
+  copied,
+  onCopy,
+}: {
+  waNumber: string;
+  copied: boolean;
+  onCopy: () => void;
+}) {
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const gx = useMotionValue(50);
+  const gy = useMotionValue(30);
+
+  const rotateX = useSpring(rx, { stiffness: 180, damping: 20 });
+  const rotateY = useSpring(ry, { stiffness: 180, damping: 20 });
+  const sheenX = useSpring(gx, { stiffness: 150, damping: 22 });
+  const sheenY = useSpring(gy, { stiffness: 150, damping: 22 });
+
+  const sheen = useMotionTemplate`radial-gradient(420px circle at ${sheenX}% ${sheenY}%, rgba(255, 255, 255, 0.55), rgba(212, 86, 43, 0.06) 45%, transparent 72%)`;
+
+  const onMove = (e: React.PointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    ry.set((px - 0.5) * 11);
+    rx.set((0.5 - py) * 9);
+    gx.set(px * 100);
+    gy.set(py * 100);
+  };
+
+  const onLeave = () => {
+    rx.set(0);
+    ry.set(0);
+    gx.set(50);
+    gy.set(30);
+  };
+
+  return (
+    <div className="studio-stage">
+      <motion.aside
+        className="studio-card"
+        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+        initial={{ opacity: 0, y: 28, rotateZ: 1.2 }}
+        whileInView={{ opacity: 1, y: 0, rotateZ: 0 }}
+        viewport={{ once: true, margin: "-10% 0px" }}
+        transition={{ duration: 0.9, ease }}
+        onPointerMove={onMove}
+        onPointerLeave={onLeave}
+      >
+        <motion.div className="studio-sheen" style={{ background: sheen }} aria-hidden />
+
+        <div className="studio-top">
+          <div className="studio-seal">
+            <span className="dot" />
+            <span>Available immediately</span>
+          </div>
+          <span className="studio-time mono">
+            DXB · <DubaiClock seconds={false} />
+          </span>
+        </div>
+
+        <div className="studio-identity">
+          <h3 className="studio-name">{profile.name}</h3>
+          <p className="studio-role">
+            {profile.role} · {profile.location}
+          </p>
+        </div>
+
+        <div className="studio-mail">
+          <span className="studio-label">Write directly</span>
+          <div className="studio-mail-row">
+            <a href={`mailto:${profile.email}`} className="email-big">
+              {profile.email}
+            </a>
+            <button type="button" className="copy-btn" onClick={onCopy}>
+              {copied ? "Copied ✓" : "Copy"}
+            </button>
+          </div>
+        </div>
+
+        <div className="studio-details">
+          <div>
+            <span className="studio-label">Phone / WhatsApp</span>
+            <a href={`tel:${waNumber}`} className="studio-val">
+              {profile.phone}
+            </a>
+          </div>
+          <div>
+            <span className="studio-label">UAE Visa</span>
+            <span className="studio-val">Visit Visa · Valid Feb 2027</span>
+          </div>
+        </div>
+
+        <div className="studio-links">
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn ↗
+          </a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+          <a href={profile.cv} download>
+            Resume (PDF) ↓
+          </a>
+        </div>
+      </motion.aside>
+    </div>
   );
 }
 
 export default function Contact() {
+  const ref = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const back = useTransform(scrollYProgress, [0, 1], [60, 0]);
-  const front = useTransform(scrollYProgress, [0, 1], [120, 0]);
 
-  const copy = async () => {
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
+  const glowY = useTransform(scrollYProgress, [0, 1], [60, -20]);
+  const horizonY = useTransform(scrollYProgress, [0, 1], [50, 0]);
+
+  const waNumber = profile.phone.replace(/[^\d]/g, "");
+  const whatsappHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
+    "Hi Favaz, I came across your portfolio and would love to connect."
+  )}`;
+
+  const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
@@ -47,64 +216,109 @@ export default function Contact() {
   };
 
   return (
-    <section className="section contact" id="contact">
-      <div className="wrap">
-        <FadeUp className="mono" y={10}>
-          <span style={{ color: "var(--sun)" }}>(06)</span>{" "}
-          <span style={{ opacity: 0.6 }}>Contact · {profile.phone}</span>
-        </FadeUp>
-        <MaskLines
-          as="h2"
-          className="contact-title"
-          lines={["Let's build", <>something <em>great</em></>, "in Dubai."]}
-          stagger={0.1}
-        />
-        <div className="contact-row">
-          <FadeUp>
-            <a className="email-big" href={`mailto:${profile.email}`}>
-              {profile.email}
-            </a>
-            <div>
-              <button className="copy-btn mono" onClick={copy}>
-                {copied ? "Copied ✓" : "Copy email"}
-              </button>
+    <MotionConfig reducedMotion="never">
+      <section className="section contact" id="contact" ref={ref}>
+        {/* Soft warm dusk glow & living horizon */}
+        <motion.div className="contact-glow" style={{ y: glowY }} aria-hidden />
+        <motion.svg
+          className="contact-horizon"
+          viewBox="0 0 1440 220"
+          preserveAspectRatio="none"
+          style={{ y: horizonY }}
+          aria-hidden
+        >
+          <motion.path
+            d="M0 140C260 72 520 82 780 128S1220 176 1440 112V220H0Z"
+            fill="rgba(201, 164, 106, 0.06)"
+            animate={{
+              d: [
+                "M0 140C260 72 520 82 780 128S1220 176 1440 112V220H0Z",
+                "M0 126C280 96 540 62 800 116S1200 162 1440 128V220H0Z",
+                "M0 140C260 72 520 82 780 128S1220 176 1440 112V220H0Z",
+              ],
+            }}
+            transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.path
+            d="M0 176C220 138 480 128 740 164S1180 198 1440 156V220H0Z"
+            fill="rgba(212, 86, 43, 0.09)"
+            animate={{
+              d: [
+                "M0 176C220 138 480 128 740 164S1180 198 1440 156V220H0Z",
+                "M0 164C240 154 500 118 760 152S1160 206 1440 168V220H0Z",
+                "M0 176C220 138 480 128 740 164S1180 198 1440 156V220H0Z",
+              ],
+            }}
+            transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </motion.svg>
+
+        <div className="wrap contact-wrap">
+          <div className="contact-grid">
+            <div className="contact-left">
+              <FadeUp className="mono contact-eyebrow" y={10}>
+                <span style={{ color: "var(--sun)" }}>(06)</span>
+                <span>Contact</span>
+              </FadeUp>
+
+              <MaskLines
+                as="h2"
+                className="contact-title"
+                lines={[
+                  "Have a role or idea?",
+                  <>
+                    Let&apos;s{" "}
+                    <span className="underlined">
+                      <em>talk</em>
+                      <svg viewBox="0 0 180 22" preserveAspectRatio="none" aria-hidden>
+                        <motion.path
+                          d="M4 15C48 5 128 3 176 13"
+                          stroke="var(--sun)"
+                          strokeWidth="3.2"
+                          strokeLinecap="round"
+                          fill="none"
+                          initial={{ pathLength: 0 }}
+                          whileInView={{ pathLength: 1 }}
+                          viewport={{ once: true, margin: "-10% 0px" }}
+                          transition={{ duration: 1.0, delay: 0.45, ease: [0.65, 0, 0.35, 1] }}
+                        />
+                      </svg>
+                    </span>{" "}
+                    today.
+                  </>,
+                ]}
+                stagger={0.1}
+              />
+
+              <FadeUp delay={0.15}>
+                <p className="contact-lead">
+                  I&apos;m based in Dubai and ready to join a team or help ship your next product
+                  end to end. Reach out the way that suits you best.
+                </p>
+              </FadeUp>
+
+              <FadeUp delay={0.25} className="contact-actions">
+                <MagneticButton href={`mailto:${profile.email}`} className="btn contact-send">
+                  Send an email <span className="arrow">↗</span>
+                </MagneticButton>
+                <MagneticButton
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn contact-wa"
+                >
+                  Message on WhatsApp <span className="arrow">↗</span>
+                </MagneticButton>
+                <MagneticButton onClick={copyEmail} className="btn contact-copy-btn">
+                  {copied ? "Email copied ✓" : "Copy email"}
+                </MagneticButton>
+              </FadeUp>
             </div>
-            <div className="contact-links">
-              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-                LinkedIn ↗
-              </a>
-              <a href={profile.github} target="_blank" rel="noopener noreferrer">
-                GitHub ↗
-              </a>
-              <a href={profile.cv} download>
-                Download CV ↓
-              </a>
-            </div>
-          </FadeUp>
-          <FadeUp delay={0.2}>
-            <Magnet href={`mailto:${profile.email}`}>
-              Say
-              <br />
-              hello ↗
-            </Magnet>
-          </FadeUp>
+
+            <StudioCard waNumber={waNumber} copied={copied} onCopy={copyEmail} />
+          </div>
         </div>
-      </div>
-      <div ref={ref}>
-        <svg className="dunes" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden>
-          <motion.path
-            style={{ y: back }}
-            d="M0 150C180 90 360 80 560 130S900 210 1100 150 1360 80 1440 100V260H0Z"
-            fill="#3a2f24"
-          />
-          <motion.path
-            style={{ y: front }}
-            d="M0 200C220 150 420 140 640 180S1000 240 1220 190 1400 160 1440 170V260H0Z"
-            fill="#c9a46a"
-            opacity="0.9"
-          />
-        </svg>
-      </div>
-    </section>
+      </section>
+    </MotionConfig>
   );
 }

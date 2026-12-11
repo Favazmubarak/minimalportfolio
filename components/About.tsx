@@ -29,7 +29,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
 export default function About() {
   const ref = useRef<HTMLParagraphElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 45%"] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 92%", "end 62%"] });
   const words = about.split(" ");
 
   return (

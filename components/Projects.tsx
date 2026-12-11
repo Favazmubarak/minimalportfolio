@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/data/content";
 import { SectionHead } from "./Reveal";
 import ProjectArt from "./ProjectArt";
@@ -11,24 +11,36 @@ function Card({
   i,
   total,
   progress,
+  isDesktop,
 }: {
   p: Project;
   i: number;
   total: number;
   progress: MotionValue<number>;
+  isDesktop: boolean;
 }) {
   const target = 1 - (total - 1 - i) * 0.045;
-  const scale = useTransform(progress, [i / total, 1], [1, target]);
+  const deckScale = useTransform(progress, [i / total, 1], [1, target]);
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: local } = useScroll({ target: ref, offset: ["start end", "start start"] });
-  const artScale = useTransform(local, [0, 1], [1.25, 1]);
-  const artRotate = useTransform(local, [0, 1], [-4, 0]);
+  const { scrollYProgress: local } = useScroll({
+    target: ref,
+    offset: ["start end", "start 35%"],
+  });
+  const artScale = useTransform(local, [0, 1], [1.18, 1]);
+  const artRotate = useTransform(local, [0, 1], [-3, 0]);
+  const mobileScale = useTransform(local, [0, 0.85], [0.93, 1]);
+  const mobileY = useTransform(local, [0, 0.85], [28, 0]);
 
   return (
     <div className="card-holder" ref={ref}>
       <motion.article
         className="card"
-        style={{ scale, background: p.tone, marginTop: `${i * 22}px` }}
+        style={{
+          scale: isDesktop ? deckScale : mobileScale,
+          y: isDesktop ? 0 : mobileY,
+          background: p.tone,
+          marginTop: isDesktop ? `${i * 22}px` : 0,
+        }}
       >
         <div className="card-text">
           <div className="card-top mono">
@@ -86,6 +98,15 @@ function Card({
 export default function Projects() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const [isDesktop, setIsDesktop] = useState(true);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 961px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   return (
     <section className="section projects" id="work">
@@ -93,7 +114,14 @@ export default function Projects() {
         <SectionHead num="03" label="Selected work" title={<>Things I&apos;ve <em>built</em>.</>} />
         <div className="stack-cards" ref={ref}>
           {projects.map((p, i) => (
-            <Card key={p.id} p={p} i={i} total={projects.length} progress={scrollYProgress} />
+            <Card
+              key={p.id}
+              p={p}
+              i={i}
+              total={projects.length}
+              progress={scrollYProgress}
+              isDesktop={isDesktop}
+            />
           ))}
         </div>
       </div>
