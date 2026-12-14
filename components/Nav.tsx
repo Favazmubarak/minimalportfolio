@@ -91,7 +91,7 @@ function BrandLogo({ ready, compact }: { ready: boolean; compact: boolean }) {
       href="#top"
       className="logo"
       data-expanded={showFull ? "true" : "false"}
-      aria-label="ahmedfavaz.online — Back to top"
+      aria-label="ahmdfavaz.online — Back to top"
     >
       <span className="logo-word">
         <span className="logo-init">a</span>

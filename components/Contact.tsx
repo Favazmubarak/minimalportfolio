@@ -216,7 +216,7 @@ export default function Contact() {
   };
 
   return (
-    <MotionConfig reducedMotion="never">
+    <MotionConfig reducedMotion="user">
       <section className="section contact" id="contact" ref={ref}>
         {/* Soft warm dusk glow & living horizon */}
         <motion.div className="contact-glow" style={{ y: glowY }} aria-hidden />
