@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionTemplate, useScroll, useTransform } from "framer-motion";
 import { profile } from "@/data/content";
 import { MaskLines } from "./Reveal";
 import Skyline from "./Skyline";
@@ -31,11 +31,19 @@ function Circled({ children, ready }: { children: React.ReactNode; ready: boolea
 export default function Hero({ ready }: { ready: boolean }) {
   const { scrollY } = useScroll();
   const titleY = useTransform(scrollY, [0, 600], [0, 70]);
+  // Leaving the hero: the headline recedes, softens and fades.
+  const titleScale = useTransform(scrollY, [0, 650], [1, 0.9]);
+  const titleFade = useTransform(scrollY, [120, 650], [1, 0.15]);
+  const blurPx = useTransform(scrollY, [120, 650], [0, 5]);
+  const titleBlur = useMotionTemplate`blur(${blurPx}px)`;
 
   return (
     <section className="hero" id="top">
       <div className="wrap" style={{ position: "relative", zIndex: 2 }}>
-        <motion.div className="hero-main" style={{ y: titleY }}>
+        <motion.div
+          className="hero-main"
+          style={{ y: titleY, scale: titleScale, opacity: titleFade, filter: titleBlur, transformOrigin: "0% 100%" }}
+        >
           <motion.div
             className="hero-hello"
             initial={{ opacity: 0, y: 12 }}

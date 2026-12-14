@@ -8,12 +8,14 @@ import Now from "@/components/Now";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ScrollProgress from "@/components/ScrollProgress";
+import Cursor from "@/components/Cursor";
 import { marquee } from "@/data/content";
 
 export default function Home() {
   return (
     <>
       <ScrollProgress />
+      <Cursor />
       <Intro />
       <main>
         <Marquee items={marquee} />

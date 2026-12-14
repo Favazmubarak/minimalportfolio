@@ -3,7 +3,7 @@
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/data/content";
-import { SectionHead } from "./Reveal";
+import ExpandStage from "./ExpandStage";
 import ProjectArt from "./ProjectArt";
 
 function Card({
@@ -88,7 +88,22 @@ function Card({
           </div>
         </div>
         <motion.div className="card-art" style={{ scale: artScale, rotate: artRotate }}>
-          <ProjectArt project={p} />
+          {p.live || p.source ? (
+            // Mouse shortcut to the same link as the button; hidden from keyboard and screen readers.
+            <a
+              href={p.live ?? p.source}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={-1}
+              aria-hidden
+              className="card-art-link"
+              data-cursor={p.live ? "Visit ↗" : "Code ↗"}
+            >
+              <ProjectArt project={p} />
+            </a>
+          ) : (
+            <ProjectArt project={p} />
+          )}
         </motion.div>
       </motion.article>
     </div>
@@ -108,10 +123,15 @@ export default function Projects() {
     return () => mq.removeEventListener("change", update);
   }, []);
 
+  // The dark section rises and settles as it enters, like a sheet sliding over the page.
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: enter } = useScroll({ target: sectionRef, offset: ["start end", "start start"] });
+  const lift = useTransform(enter, [0, 1], [0.94, 1]);
+
   return (
-    <section className="section projects" id="work">
-      <div className="wrap">
-        <SectionHead num="03" label="Selected work" title={<>Things I&apos;ve <em>built</em>.</>} />
+    <motion.section className="projects" id="work" ref={sectionRef} style={{ scale: lift }}>
+      <ExpandStage />
+      <div className="wrap projects-deck">
         <div className="stack-cards" ref={ref}>
           {projects.map((p, i) => (
             <Card
@@ -125,6 +145,6 @@ export default function Projects() {
           ))}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
