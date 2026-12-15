@@ -42,7 +42,7 @@ export function MaskLines({
   lines: React.ReactNode[];
   delay?: number;
   stagger?: number;
-  as?: "span" | "h1" | "h2" | "h3" | "p";
+  as?: "span" | "h1" | "h2" | "p";
   className?: string;
   animateOnMount?: boolean;
 }) {
@@ -55,10 +55,9 @@ export function MaskLines({
       {lines.map((line, i) => (
         <span className="line-mask" key={i}>
           <motion.span
-            initial={{ y: "110%", rotate: 4 }}
-            animate={show ? { y: "0%", rotate: 0 } : { y: "110%", rotate: 4 }}
+            initial={{ y: "110%" }}
+            animate={show ? { y: "0%" } : { y: "110%" }}
             transition={{ duration: 1.05, delay: delay + i * stagger, ease }}
-            style={{ transformOrigin: "0% 100%" }}
           >
             {line}
           </motion.span>

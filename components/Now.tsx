@@ -14,11 +14,10 @@ export default function Now() {
             <motion.div
               className="now-card"
               key={n.label}
-              initial={{ opacity: 0, y: 60, rotateX: -55, rotate: i % 2 ? 2 : -2 }}
-              whileInView={{ opacity: 1, y: 0, rotateX: 0, rotate: 0 }}
+              initial={{ opacity: 0, y: 40, rotate: i % 2 ? 1.5 : -1.5 }}
+              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
               viewport={{ once: true, margin: "-10% 0px" }}
-              transition={{ duration: 1.1, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-              style={{ transformPerspective: 900, transformOrigin: "50% 100%" }}
+              transition={{ duration: 0.9, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
               <span className="mono" style={{ color: "var(--sun)" }}>
                 {n.label}
