@@ -61,183 +61,28 @@ html {
   --bg: #f3ede3;
 }
 
-/* ───────── About background film: "A day in the life" ───────── */
+/* ───────── About: "A day in the life", in pixel art ───────── */
 .film-bg {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: #050505;
+  background: #0d0f18;
   z-index: 0;
 }
-.film-camera {
+/* drawn at the screen's full resolution */
+.film-canvas {
   position: absolute;
   inset: 0;
-  transform-origin: 50% 58%;
-  will-change: transform;
-  animation: film-weave 0.18s steps(2) infinite;
-}
-.film-svg {
   width: 100%;
   height: 100%;
+  object-fit: cover;
   display: block;
 }
-@keyframes film-weave {
-  50% {
-    translate: 0 0.6px;
-  }
-}
-
-/* small things that play on their own */
-.film-light {
-  mix-blend-mode: screen;
-}
-.film-cloud {
-  animation: film-drift linear infinite alternate;
-}
-@keyframes film-drift {
-  to {
-    transform: translateX(260px);
-  }
-}
-.film-birds {
-  animation: film-birds 14s linear infinite;
-}
-@keyframes film-birds {
-  from {
-    transform: translate(-80px, 30px);
-  }
-  to {
-    transform: translate(900px, -60px);
-  }
-}
-.film-twinkle {
-  animation: film-twinkle 2.6s ease-in-out infinite;
-}
-@keyframes film-twinkle {
-  50% {
-    opacity: 0.25;
-  }
-}
-.film-flicker {
-  animation: film-flicker 3.4s steps(1) infinite;
-}
-@keyframes film-flicker {
-  40% {
-    opacity: 0.35;
-  }
-  60% {
-    opacity: 1;
-  }
-}
-.film-steam {
-  animation: film-steam 2.8s ease-in-out infinite;
-}
-@keyframes film-steam {
-  0% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  40% {
-    opacity: 0.7;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-22px);
-  }
-}
-/* the editor scrolls a line at a time, quickly, like a real one */
-.film-code-scroll {
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.film-sway {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: film-sway 6s ease-in-out infinite;
-}
-@keyframes film-sway {
-  50% {
-    transform: rotate(1.2deg);
-  }
-}
-.film-breathe {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: film-breathe 4.6s ease-in-out infinite;
-}
-@keyframes film-breathe {
-  50% {
-    transform: scale(1.006, 1.012);
-  }
-}
-.film-term {
-  animation: film-code-t 16s steps(44) infinite;
-}
-@keyframes film-code-t {
-  to {
-    transform: translateY(-198px);
-  }
-}
-.film-cursor {
-  animation: film-blink 1s steps(1) infinite;
-}
-@keyframes film-blink {
-  50% {
-    opacity: 0;
-  }
-}
-.film-head {
-  animation: film-bob 5s ease-in-out infinite;
-}
-@keyframes film-bob {
-  50% {
-    transform: translate(1.5px, 2px) rotate(0.4deg);
-  }
-}
-.film-arm-l {
-  animation: film-type 0.9s ease-in-out infinite;
-}
-.film-arm-r {
-  animation: film-type 0.9s ease-in-out -0.45s infinite;
-}
-@keyframes film-type {
-  50% {
-    transform: translateY(1.5px);
-  }
-}
-
-/* the film look */
 .film-vignette {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at 55% 52%, transparent 50%, rgba(0, 0, 0, 0.6) 100%);
-}
-.film-grain {
-  position: absolute;
-  inset: -50%;
-  pointer-events: none;
-  opacity: 0.12;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: film-grain 0.5s steps(4) infinite;
-}
-@keyframes film-grain {
-  25% {
-    transform: translate(-3%, 2%);
-  }
-  50% {
-    transform: translate(2%, -3%);
-  }
-  75% {
-    transform: translate(-1%, -2%);
-  }
-}
-/* soft edge where the film meets the cream page */
-.film-scrim {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(90deg, var(--paper) 0%, rgba(243, 237, 227, 0.75) 5%, rgba(243, 237, 227, 0) 18%);
+  background: radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.35) 100%);
 }
 body {
   background: var(--bg);
