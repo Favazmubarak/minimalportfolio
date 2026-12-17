@@ -5,15 +5,15 @@ import { useEffect, useRef } from "react";
 import { day } from "@/data/content";
 
 /*
- * "A day in the life", in pixel art: a developer's room in Dubai, seen from
+ * "A day in the life": a developer's room in Dubai, seen from
  * behind the chair. Scrolling moves the time of day from dawn to past
  * midnight: the sky, the light in the room, the city lights and the clock on
  * the shelf all follow it. Life at the desk runs on its own clock: code being
  * typed, the PC fans, the lava lamp, and a coffee that arrives hot, goes cold
  * and gets drunk anyway.
  *
- * The scene is drawn into a small canvas (W x H pixels) and scaled up with
- * crisp pixels, so it reads as hand-placed pixel art at any size.
+ * The scene is laid out on a W x H grid and drawn on a canvas at the screen's
+ * full resolution, so it stays sharp on 4K and retina displays.
  */
 
 const W = 224;
