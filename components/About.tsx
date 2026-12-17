@@ -189,7 +189,13 @@ export default function About() {
                 <i>01</i> About
               </motion.p>
               <h2 className="about-title" aria-label={aboutIntro.title.replace(/\*/g, "")}>
-                <Typed title={aboutIntro.title} typo={aboutIntro.typo} play={inView} onDone={() => setTyped(true)} />
+                {/* the finished line, unseen, holds the exact space while it is typed */}
+                <span className="about-title-hold" aria-hidden="true">
+                  {aboutIntro.title.split("*").map((part, i) => (i === 1 ? <em key={i}>{part}</em> : part))}
+                </span>
+                <span>
+                  <Typed title={aboutIntro.title} typo={aboutIntro.typo} play={inView} onDone={() => setTyped(true)} />
+                </span>
               </h2>
               <div className="about-copy">
                 {aboutIntro.body.map((line, i) => (

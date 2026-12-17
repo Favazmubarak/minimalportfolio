@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   MotionConfig,
@@ -142,14 +142,14 @@ function StudioCard({
             <span>Available immediately</span>
           </div>
           <span className="studio-time mono">
-            DXB Â· <DubaiClock seconds={false} />
+            DXB · <DubaiClock seconds={false} />
           </span>
         </div>
 
         <div className="studio-identity">
           <h3 className="studio-name">{profile.name}</h3>
           <p className="studio-role">
-            {profile.role} Â· {profile.location}
+            {profile.role} · {profile.location}
           </p>
         </div>
 
@@ -160,7 +160,7 @@ function StudioCard({
               {profile.email}
             </a>
             <button type="button" className="copy-btn" onClick={onCopy}>
-              {copied ? "Copied âœ“" : "Copy"}
+              {copied ? "Copied ✓" : "Copy"}
             </button>
           </div>
         </div>
@@ -168,25 +168,25 @@ function StudioCard({
         <div className="studio-details">
           <div>
             <span className="studio-label">Phone / WhatsApp</span>
-            <a href={`tel:${waNumber}`} className="studio-val">
+            <a href={`tel:+${waNumber}`} className="studio-val">
               {profile.phone}
             </a>
           </div>
           <div>
             <span className="studio-label">UAE Visa</span>
-            <span className="studio-val">Visit Visa Â· Valid Feb 2027</span>
+            <span className="studio-val">Visit Visa · Valid Feb 2027</span>
           </div>
         </div>
 
         <div className="studio-links">
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn â†—
+            LinkedIn ↗
           </a>
           <a href={profile.github} target="_blank" rel="noopener noreferrer">
-            GitHub â†—
+            GitHub ↗
           </a>
           <a href={profile.cv} download>
-            Resume (PDF) â†“
+            Resume (PDF) ↓
           </a>
         </div>
       </motion.aside>
@@ -299,7 +299,7 @@ export default function Contact() {
 
               <FadeUp delay={0.25} className="contact-actions">
                 <MagneticButton href={`mailto:${profile.email}`} className="btn contact-send">
-                  Send an email <span className="arrow">â†—</span>
+                  Send an email <span className="arrow">↗</span>
                 </MagneticButton>
                 <MagneticButton
                   href={whatsappHref}
@@ -307,10 +307,10 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   className="btn contact-wa"
                 >
-                  Message on WhatsApp <span className="arrow">â†—</span>
+                  Message on WhatsApp <span className="arrow">↗</span>
                 </MagneticButton>
                 <MagneticButton onClick={copyEmail} className="btn contact-copy-btn">
-                  {copied ? "Email copied âœ“" : "Copy email"}
+                  {copied ? "Email copied ✓" : "Copy email"}
                 </MagneticButton>
               </FadeUp>
             </div>

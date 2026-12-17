@@ -750,7 +750,13 @@ button {
   font-size: clamp(2.6rem, min(5vw, 9vh), 5.4rem);
   line-height: 1;
   letter-spacing: -0.035em;
-  min-height: 2em; /* room for two lines while it types */
+  display: grid;
+}
+.about-title > span {
+  grid-area: 1 / 1;
+}
+.about-title-hold {
+  visibility: hidden;
 }
 .about-title em {
   position: relative;

@@ -21,7 +21,7 @@ const H = 252;
 
 /* ───────── time & colour helpers ───────── */
 
-const START = hm("06:20");
+const START = hm("06:40");
 const END = hm("24:40");
 
 function hm(s: string) {

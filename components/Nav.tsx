@@ -137,36 +137,36 @@ export default function Nav({ ready }: { ready: boolean }) {
   const [activeHref, setActiveHref] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
 
-  useMotionValueEvent(scrollY, "change", (y) => {
+  // the link for the section crossing this line is lit; sections without a link light nothing
+  const update = (y: number) => {
     setScrolled(y > 90);
-  });
+    const line = window.innerHeight * 0.45;
+    const current = links.find((l) => {
+      const r = document.getElementById(l.id)?.getBoundingClientRect();
+      return r && r.top <= line && r.bottom > line;
+    });
+    setActiveHref(current?.href ?? null);
+  };
 
+  useMotionValueEvent(scrollY, "change", update);
+
+  useEffect(() => update(window.scrollY), []);
+
+  // while the mobile menu is open the page behind it stays put
   useEffect(() => {
-    setScrolled(window.scrollY > 90);
-
-    const sections = links
-      .map((l) => document.getElementById(l.id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (!sections.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) {
-          setActiveHref(`#${visible.target.id}`);
-        } else if (window.scrollY < 260) {
-          setActiveHref(null);
-        }
-      },
-      { rootMargin: "-35% 0px -45% 0px", threshold: [0.05, 0.25, 0.5] }
-    );
-
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, []);
+    if (!open) return;
+    const close = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    const desktop = window.matchMedia("(min-width: 961px)");
+    document.body.style.overflowY = "hidden";
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.body.style.overflowY = "";
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", close);
+    };
+  }, [open]);
 
   const currentHighlight = hoveredHref ?? activeHref;
 
@@ -262,6 +262,7 @@ export default function Nav({ ready }: { ready: boolean }) {
         {open && (
           <motion.div
             className="mobile-menu"
+            data-lenis-prevent
             initial={{ clipPath: "circle(0% at 92% 6%)" }}
             animate={{ clipPath: "circle(150% at 92% 6%)" }}
             exit={{ clipPath: "circle(0% at 92% 6%)" }}
