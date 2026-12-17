@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
@@ -67,7 +67,7 @@ export function MaskLines({
   );
 }
 
-/** Section label like "(01) About" with a line that draws in. */
+/** Section label like "01 About" with a line that draws in. */
 export function SectionHead({
   num,
   label,
@@ -80,7 +80,7 @@ export function SectionHead({
   return (
     <div className="section-head">
       <FadeUp className="section-label mono" y={12}>
-        <i>({num})</i> {label}
+        <i>{num}</i> {label}
       </FadeUp>
       <MaskLines as="h2" className="section-title" lines={[title]} />
     </div>

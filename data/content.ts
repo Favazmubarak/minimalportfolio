@@ -21,8 +21,33 @@ export const stats = [
   { value: 35, suffix: "%", label: "Faster APIs after my optimisation work" },
 ];
 
-export const about =
-  "I'm a full stack developer based in Dubai. I like turning messy, real-world problems into software that people rely on every day, from a café queue system to real-time platforms and client CMSs. I own features end to end, use AI tools daily to move fast, and I check every line before it goes live.";
+// About: the text plays once when the section comes into view; scrolling only plays the film beside it.
+// - title: wrap one word in *asterisks* for the orange italic. It types itself, with one typo it fixes.
+// - body: short paragraphs under the headline.
+export const aboutIntro = {
+  title: "A developer who *ships*.",
+  typo: { wrong: "shpis", right: "ships" },
+  body: [
+    "I'm Favaz, a full stack developer in Dubai, currently a Software Engineer at Advoxy.",
+    "From a café queue system 250+ people use every day to real-time platforms and client CMSs, I own features end to end, use AI tools daily to move fast, and check every line before it goes live.",
+  ],
+};
+// "A day in the life": the sticky note on the About film shows these as you scroll through the day.
+// `at` is the time of day in 24h "HH:MM" (past midnight, keep counting: "24:30" shows as 00:30).
+export const day = [
+  { at: "06:40", text: "Alarm. Snooze. Alarm." },
+  { at: "07:30", text: "First coffee, inbox" },
+  { at: "09:30", text: "Standup" },
+  { at: "10:00", text: "Deep work, headphones on" },
+  { at: "12:30", text: "Lunch and someone's PR" },
+  { at: "14:00", text: "Chasing a race condition" },
+  { at: "16:00", text: "Code review" },
+  { at: "17:30", text: "Shipping to production" },
+  { at: "19:00", text: "Evening walk" },
+  { at: "20:30", text: "Side project time" },
+  { at: "22:30", text: "One more commit" },
+  { at: "24:30", text: "Okay, logging off" },
+];
 
 export const experience = [
   {

@@ -13,7 +13,8 @@
 
   --serif: "Fraunces Variable", Georgia, serif;
   --sans: "Instrument Sans Variable", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  /* small labels: a refined grotesk, not a coding font */
+  --mono: "Hanken Grotesk Variable", "Instrument Sans Variable", system-ui, sans-serif;
   --arabic: "Noto Kufi Arabic Variable", sans-serif;
 
   --pad: clamp(1.25rem, 4vw, 3.5rem);
@@ -39,7 +40,7 @@ html {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--paper);
+  background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
   background: rgba(26, 24, 21, 0.24);
@@ -55,8 +56,191 @@ html {
   }
 }
 
+/* Page background (one tone; the day-to-night film lives inside About) */
+html {
+  --bg: #f3ede3;
+}
+
+/* ───────── About background film: "A day in the life" ───────── */
+.film-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #050505;
+  z-index: 0;
+}
+.film-camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 58%;
+  will-change: transform;
+  animation: film-weave 0.18s steps(2) infinite;
+}
+.film-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+@keyframes film-weave {
+  50% {
+    translate: 0 0.6px;
+  }
+}
+
+/* small things that play on their own */
+.film-light {
+  mix-blend-mode: screen;
+}
+.film-cloud {
+  animation: film-drift linear infinite alternate;
+}
+@keyframes film-drift {
+  to {
+    transform: translateX(260px);
+  }
+}
+.film-birds {
+  animation: film-birds 14s linear infinite;
+}
+@keyframes film-birds {
+  from {
+    transform: translate(-80px, 30px);
+  }
+  to {
+    transform: translate(900px, -60px);
+  }
+}
+.film-twinkle {
+  animation: film-twinkle 2.6s ease-in-out infinite;
+}
+@keyframes film-twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+.film-flicker {
+  animation: film-flicker 3.4s steps(1) infinite;
+}
+@keyframes film-flicker {
+  40% {
+    opacity: 0.35;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+.film-steam {
+  animation: film-steam 2.8s ease-in-out infinite;
+}
+@keyframes film-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  40% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+/* the editor scrolls a line at a time, quickly, like a real one */
+.film-code-scroll {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.film-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: film-sway 6s ease-in-out infinite;
+}
+@keyframes film-sway {
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+.film-breathe {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: film-breathe 4.6s ease-in-out infinite;
+}
+@keyframes film-breathe {
+  50% {
+    transform: scale(1.006, 1.012);
+  }
+}
+.film-term {
+  animation: film-code-t 16s steps(44) infinite;
+}
+@keyframes film-code-t {
+  to {
+    transform: translateY(-198px);
+  }
+}
+.film-cursor {
+  animation: film-blink 1s steps(1) infinite;
+}
+@keyframes film-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.film-head {
+  animation: film-bob 5s ease-in-out infinite;
+}
+@keyframes film-bob {
+  50% {
+    transform: translate(1.5px, 2px) rotate(0.4deg);
+  }
+}
+.film-arm-l {
+  animation: film-type 0.9s ease-in-out infinite;
+}
+.film-arm-r {
+  animation: film-type 0.9s ease-in-out -0.45s infinite;
+}
+@keyframes film-type {
+  50% {
+    transform: translateY(1.5px);
+  }
+}
+
+/* the film look */
+.film-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 55% 52%, transparent 50%, rgba(0, 0, 0, 0.6) 100%);
+}
+.film-grain {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: film-grain 0.5s steps(4) infinite;
+}
+@keyframes film-grain {
+  25% {
+    transform: translate(-3%, 2%);
+  }
+  50% {
+    transform: translate(2%, -3%);
+  }
+  75% {
+    transform: translate(-1%, -2%);
+  }
+}
+/* soft edge where the film meets the cream page */
+.film-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--paper) 0%, rgba(243, 237, 227, 0.75) 5%, rgba(243, 237, 227, 0) 18%);
+}
 body {
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 17px;
@@ -110,9 +294,11 @@ button {
 
 .mono {
   font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-size: 0.7rem;
+  font-weight: 560;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .arabic {
@@ -608,7 +794,7 @@ button {
   border-bottom: 1px solid var(--line);
   overflow: hidden;
   padding: 0.85rem 0;
-  background: var(--paper);
+  background: var(--bg);
   position: relative;
   z-index: 2;
 }
@@ -674,60 +860,256 @@ button {
   color: var(--sun);
 }
 
-/* About */
-.about-grid {
+
+/* About: text plays in once; scrolling plays the day-in-the-life film */
+.about-pin {
+  height: 290vh;
+  position: relative;
+}
+.about-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: clip;
+  background: var(--paper);
+}
+.about-layout {
+  width: 100%;
   display: grid;
-  grid-template-columns: 12rem 1fr;
-  gap: 2rem;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+  align-items: center;
+  padding-top: 3.25rem; /* clear the floating nav */
 }
-.about-text {
+.about-side {
+  display: flex;
+  flex-direction: column;
+}
+.about-eyebrow {
+  color: var(--muted);
+  margin-bottom: clamp(1rem, 3vh, 1.8rem);
+}
+.about-eyebrow i {
+  font-style: normal;
+  color: var(--sun);
+  margin-right: 0.55rem;
+}
+
+.about-title {
   font-family: var(--serif);
-  font-weight: 340;
-  font-variation-settings: "SOFT" 100, "opsz" 72;
-  font-size: clamp(1.6rem, 3.4vw, 2.9rem);
-  line-height: 1.22;
-  letter-spacing: -0.015em;
+  font-weight: 320;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(2.6rem, min(5vw, 9vh), 5.4rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  min-height: 2em; /* room for two lines while it types */
 }
-.about-text span {
+.about-title em {
+  position: relative;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--sun);
+}
+.caret {
   display: inline-block;
-  margin-right: 0.26em;
+  width: 0.06em;
+  height: 0.82em;
+  margin-left: 0.06em;
+  vertical-align: -0.06em;
+  background: var(--sun);
+  border-radius: 1px;
+  animation: caret-blink 1.05s steps(1) infinite;
 }
-.stats {
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.scribble {
+  position: absolute;
+  left: -2%;
+  bottom: -0.1em;
+  width: 104%;
+  height: 0.26em;
+  overflow: visible;
+  pointer-events: none;
+}
+.scribble path {
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.85;
+}
+
+.about-copy {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: clamp(1.2rem, 3.4vh, 2rem);
+  max-width: 31rem;
+  font-size: clamp(0.98rem, 1.12vw, 1.1rem);
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+.about-copy p:first-child {
+  color: var(--ink);
+}
+
+.about-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  margin-top: clamp(3rem, 7vw, 5.5rem);
+  gap: 1.1rem;
+  margin-top: clamp(1.6rem, 4.5vh, 2.8rem);
+  max-width: 34rem;
+}
+.about-stat {
+  padding-top: 0.8rem;
   border-top: 1px solid var(--line);
 }
-.stat {
-  padding: 1.6rem 1.4rem 0 0;
-  border-right: 1px solid var(--line);
-  padding-left: 1.4rem;
-}
-.stat:first-child {
-  padding-left: 0;
-}
-.stat:last-child {
-  border-right: 0;
-}
-.stat-num {
+.about-stat-num {
   font-family: var(--serif);
-  font-size: clamp(2.6rem, 5vw, 4.4rem);
-  font-weight: 330;
+  font-weight: 320;
   font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(1.9rem, min(2.8vw, 5vh), 2.8rem);
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
 }
-.stat-num sup {
-  font-size: 0.5em;
+.about-stat-num sup {
+  font-size: 0.42em;
   color: var(--sun);
   vertical-align: top;
-  margin-left: 0.05em;
+  margin-left: 0.06em;
 }
-.stat-label {
-  margin-top: 0.6rem;
-  font-size: 0.92rem;
+.about-stat p {
+  margin-top: 0.4rem;
+  font-size: 0.76rem;
+  line-height: 1.38;
   color: var(--ink-soft);
-  max-width: 14rem;
+}
+
+/* the film, framed like a product shot */
+.about-film-card {
+  position: relative;
+  height: min(78vh, 48rem);
+  border-radius: 1.75rem;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    0 0 0 1px rgba(26, 24, 21, 0.06),
+    0 50px 90px -45px rgba(26, 24, 21, 0.55),
+    0 18px 36px -24px rgba(26, 24, 21, 0.3);
+  transform-origin: 60% 50%;
+}
+
+/* a sticky-note pad on the film: one sheet torn off each time the day moves on */
+.note-pad {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 3;
+  width: 12rem;
+  height: 8.6rem;
+  transform: rotate(3deg);
+}
+.note-under,
+.note-sheet {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px 2px 14px 2px;
+}
+.note-under {
+  background: #efdc8f;
+  transform: translate(3px, 4px) rotate(-1.5deg);
+  box-shadow: 0 14px 24px -12px rgba(0, 0, 0, 0.45);
+}
+.note-under.two {
+  background: #f2e199;
+  transform: translate(1.5px, 2px) rotate(-0.6deg);
+  box-shadow: none;
+}
+.note-sheet {
+  padding: 1.2rem 1rem 0.9rem;
+  background: linear-gradient(170deg, #fcf0b6 0%, #f5e39a 100%);
+  color: #3b3324;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 2px 4px rgba(0, 0, 0, 0.12);
+  transform-origin: 50% 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.note-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 70px;
+  height: 22px;
+  margin-left: -35px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transform: rotate(-5deg);
+}
+.note-time {
+  font-family: "Caveat Variable", "Caveat", cursive;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #b8481f;
+  font-variant-numeric: tabular-nums;
+}
+.note-sheet p {
+  font-family: "Caveat Variable", "Caveat", cursive;
+  font-size: 1.6rem;
+  font-weight: 560;
+  line-height: 1.02;
+}
+
+@media (max-width: 960px) {
+  .about-pin {
+    height: auto;
+  }
+  .about-stage {
+    position: relative;
+    height: auto;
+    display: block;
+    padding: 5.5rem 0 4.5rem;
+  }
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-top: 0;
+  }
+  .about-film-card {
+    order: -1;
+    height: 52svh;
+    border-radius: 1.25rem;
+  }
+  .about-title {
+    font-size: clamp(2.4rem, 10vw, 3.4rem);
+  }
+  .about-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .note-pad {
+    width: 9rem;
+    height: 6.6rem;
+    top: 1.1rem;
+    right: 1.1rem;
+  }
+  .note-sheet {
+    padding: 0.95rem 0.75rem 0.7rem;
+  }
+  .note-time {
+    font-size: 0.95rem;
+  }
+  .note-sheet p {
+    font-size: 1.22rem;
+  }
 }
 
 /* Experience */
@@ -775,7 +1157,7 @@ button {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--paper);
+  background: var(--bg);
   border: 2px solid var(--sun);
 }
 .exp-role {
@@ -952,16 +1334,13 @@ button {
 }
 
 /* Now */
-.now {
-  background: var(--paper-2);
-}
 .now-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
 }
 .now-card {
-  background: var(--paper);
+  background: rgba(255, 252, 246, 0.55);
   border: 1px solid var(--line);
   border-radius: 1.4rem;
   padding: 1.6rem;
@@ -1405,22 +1784,6 @@ a.studio-val:hover {
   }
   .exp-period {
     padding: 0 0 0 1.4rem;
-  }
-  .stats {
-    grid-template-columns: 1fr 1fr;
-  }
-  .stat {
-    padding: 1.4rem 1rem 1.4rem 1.2rem;
-  }
-  .stat:nth-child(2) {
-    border-right: 0;
-  }
-  .stat:nth-child(3) {
-    padding-left: 0;
-  }
-  .stat:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-    padding-bottom: 0;
   }
   .toolkit {
     grid-template-columns: 1fr 1fr;

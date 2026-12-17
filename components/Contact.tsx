@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   MotionConfig,
@@ -142,14 +142,14 @@ function StudioCard({
             <span>Available immediately</span>
           </div>
           <span className="studio-time mono">
-            DXB · <DubaiClock seconds={false} />
+            DXB Â· <DubaiClock seconds={false} />
           </span>
         </div>
 
         <div className="studio-identity">
           <h3 className="studio-name">{profile.name}</h3>
           <p className="studio-role">
-            {profile.role} · {profile.location}
+            {profile.role} Â· {profile.location}
           </p>
         </div>
 
@@ -160,7 +160,7 @@ function StudioCard({
               {profile.email}
             </a>
             <button type="button" className="copy-btn" onClick={onCopy}>
-              {copied ? "Copied ✓" : "Copy"}
+              {copied ? "Copied âœ“" : "Copy"}
             </button>
           </div>
         </div>
@@ -174,19 +174,19 @@ function StudioCard({
           </div>
           <div>
             <span className="studio-label">UAE Visa</span>
-            <span className="studio-val">Visit Visa · Valid Feb 2027</span>
+            <span className="studio-val">Visit Visa Â· Valid Feb 2027</span>
           </div>
         </div>
 
         <div className="studio-links">
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn ↗
+            LinkedIn â†—
           </a>
           <a href={profile.github} target="_blank" rel="noopener noreferrer">
-            GitHub ↗
+            GitHub â†—
           </a>
           <a href={profile.cv} download>
-            Resume (PDF) ↓
+            Resume (PDF) â†“
           </a>
         </div>
       </motion.aside>
@@ -257,7 +257,7 @@ export default function Contact() {
           <div className="contact-grid">
             <div className="contact-left">
               <FadeUp className="mono contact-eyebrow" y={10}>
-                <span style={{ color: "var(--sun)" }}>(06)</span>
+                <span style={{ color: "var(--sun)" }}>06</span>
                 <span>Contact</span>
               </FadeUp>
 
@@ -299,7 +299,7 @@ export default function Contact() {
 
               <FadeUp delay={0.25} className="contact-actions">
                 <MagneticButton href={`mailto:${profile.email}`} className="btn contact-send">
-                  Send an email <span className="arrow">↗</span>
+                  Send an email <span className="arrow">â†—</span>
                 </MagneticButton>
                 <MagneticButton
                   href={whatsappHref}
@@ -307,10 +307,10 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   className="btn contact-wa"
                 >
-                  Message on WhatsApp <span className="arrow">↗</span>
+                  Message on WhatsApp <span className="arrow">â†—</span>
                 </MagneticButton>
                 <MagneticButton onClick={copyEmail} className="btn contact-copy-btn">
-                  {copied ? "Email copied ✓" : "Copy email"}
+                  {copied ? "Email copied âœ“" : "Copy email"}
                 </MagneticButton>
               </FadeUp>
             </div>
