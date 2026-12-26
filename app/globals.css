@@ -499,6 +499,16 @@ button {
   color: var(--paper);
 }
 
+/* lines that follow the mouse: above the page, under the nav, never in the way */
+.cursor-trail {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 65;
+  pointer-events: none;
+}
+
 /* ───────── Hero ───────── */
 .hero {
   position: relative;
